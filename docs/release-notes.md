@@ -6,7 +6,7 @@ title: Release notes
 
 What changed in recent releases. The report is the same across the three packages: a release of the npm package that changes the report is followed by PyPI and Maven releases with the same template. Every version, with its full notes: [Node.js](https://github.com/naveenautomationlabs/reporting-labs/releases) · [Java](https://github.com/naveenautomationlabs/reporting-labs-java/releases) · [Python](https://github.com/naveenautomationlabs/reporting-labs-python/releases).
 
-## November 2026 · PyPI 0.1.15
+## November 25, 2026 · PyPI 0.1.15
 
 - **[Behave](./get-started/python/behave.md):** the report for Behave suites, from Behave's own hooks in `features/environment.py`, no pytest needed. One row per scenario at its `.feature` line, Given / When / Then steps with the Playwright and Selenium actions of each step inside them, data tables, doc strings and Examples rows, tags as priority, severity and owner, undefined steps and hook failures explained, and `behave features/x.feature:12` to run a scenario again. On failure: a screenshot of every open page, the Playwright trace, and the video in step with the steps. See [`examples/behave-playwright`](https://github.com/naveenautomationlabs/reporting-labs-python/tree/main/examples/behave-playwright).
 
