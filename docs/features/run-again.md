@@ -23,6 +23,7 @@ Every test in the report shows the command that runs just that test again, with 
 | WebdriverIO | `npx wdio run wdio.conf.js --spec test/specs/login.e2e.js` | one `--spec` per spec file |
 | pytest (also Playwright, Selenium, pytest-bdd) | `pytest "tests/test_login.py::test_login[guest]"` | `pytest tests/test_login.py::test_locked "tests/test_login.py::test_login[guest]"` |
 | Robot Framework | `robot --test "Locked Account Shows Message" tests/login.robot` | one `--test` per test, then their files |
+| Behave | `behave features/shop.feature:19` | `behave features/shop.feature:19 features/login.feature:8` |
 | JUnit 5, TestNG (Maven) | `mvn test -Dtest="com.shop.LoginTest#locksAccount"` | `mvn test -Dtest="com.shop.LoginTest#locksAccount,com.shop.CartTest#total"` |
 | JUnit 5, TestNG (Gradle) | `./gradlew test --tests com.shop.LoginTest.locksAccount` | one `--tests` per test |
 | Cucumber JVM (Maven) | `mvn test -Dcucumber.features="src/test/resources/features/login.feature:13"` | the scenarios comma-separated |

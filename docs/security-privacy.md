@@ -100,7 +100,7 @@ Whether you need the client's approval depends on your contract and your client'
 ## Dependencies and supply chain
 
 - **Node.js** (`reporting-labs`): no runtime dependencies. `@playwright/test` is an optional peer dependency — the one your project already has.
-- **Python** (`reporting-labs`): no required dependencies. It works with the pytest, Playwright, Selenium, requests, httpx or Robot Framework your project already installs.
+- **Python** (`reporting-labs`): no required dependencies. It works with the pytest, Playwright, Selenium, requests, httpx, Robot Framework or Behave your project already installs.
 - **Java** (`dev.reportinglabs`): `reporting-labs-core` has no runtime dependencies. The add-ons (Selenium, Playwright, REST Assured, Cucumber) declare those tools as `provided`, so they use the versions already in your build.
 - No package runs install or post-install scripts.
 

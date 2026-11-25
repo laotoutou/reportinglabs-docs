@@ -7,8 +7,8 @@ sidebar_position: 4
 # Get started: Python
 
 One report, any Python stack. reportingLabs ships a single package,
-[`reporting-labs`](https://pypi.org/project/reporting-labs/), that plugs into **pytest** and
-**Robot Framework** and adds zero-code support for **Playwright**, **Selenium** and **Appium** on top.
+[`reporting-labs`](https://pypi.org/project/reporting-labs/), that plugs into **pytest**,
+**Robot Framework** and **Behave**, and adds zero-code support for **Playwright**, **Selenium** and **Appium** on top.
 
 Pick the guide for your stack; each one is complete on its own, from `pip install` to the open report:
 
@@ -19,6 +19,7 @@ Pick the guide for your stack; each one is complete on its own, from `pip instal
 | Selenium + pytest | [Selenium + Python](/get-started/python/selenium): add `selenium`, nothing else. Every command a step, a screenshot on failure. |
 | Robot Framework | [Robot Framework](/get-started/python/robot): one `--listener` flag. A row per test, keywords as steps, tags as filters. |
 | pytest-bdd (Gherkin) | [pytest → pytest-bdd](/get-started/python/pytest#pytest-bdd-gherkin): nothing to set up. A row per scenario at its `.feature` line, Given / When / Then as steps, like a Cucumber report (0.1.7+). |
+| Behave (Gherkin) | [Behave](/get-started/python/behave): one line in each hook of `features/environment.py`, no pytest needed. The same Cucumber-style report, with Playwright or Selenium inside each step (0.1.15+). |
 
 Every language port renders the same HTML template, so a Python report looks exactly like a Node.js or
 Java one and a whole company triages the same way.
@@ -33,7 +34,7 @@ pip install reporting-labs
 ```
 
 That is the whole setup for pytest: the plugin turns on the moment the package is installed. For Robot
-Framework, add one listener flag (see its guide).
+Framework, add one listener flag; for Behave, one line in each hook (see their guides).
 
 ## Run and open the report
 
