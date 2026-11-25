@@ -1,7 +1,7 @@
 ---
 title: Configuration (Python)
 sidebar_label: Configuration
-description: Every reportingLabs option for pytest, pytest-bdd and Robot Framework, where to put it, and which setting wins.
+description: Every reportingLabs option for pytest, pytest-bdd, Behave and Robot Framework, where to put it, and which setting wins.
 ---
 
 import Tabs from '@theme/Tabs';
@@ -89,6 +89,16 @@ robot --listener reporting_labs.RobotListener:title=Checkout:output=reports/rl:p
 
 `title`, `output` (or `outputFolder`), `project` and `config` (a config file) are the usual ones. Any other option whose value is text works the same way (`palette=ocean`, `theme=dark`). Put lists, objects and true/false options in `reporting-labs.config.json`, which the listener reads too.
 
+## Behave options
+
+`ReportingLabs()` in `features/environment.py` reads `reporting-labs.config.json` (or `[tool.reporting-labs]` in `pyproject.toml`) from the folder you run `behave` in. Keyword arguments win over the file:
+
+```python
+context.rl = ReportingLabs(title="Checkout", outputFolder="reports/rl", embedVideos=True)
+```
+
+Any option below works as a keyword argument; `config` points at a config file elsewhere and `project` names the project (default `behave`). See [Behave](./behave.md#options).
+
 ## All options
 
 | Option | Default | What it does |
@@ -120,8 +130,8 @@ robot --listener reporting_labs.RobotListener:title=Checkout:output=reports/rl:p
 | **What is recorded** | | |
 | `captureApi` | `true` | Record every `requests` / `httpx` call in the API tab |
 | `apiMaxBody` | 64 KB | Bytes of a request or response body kept |
-| `stepsFromTools` | `true` | Playwright and Selenium actions as steps (with pytest-bdd: nested under the Gherkin step) |
-| `bdd` | auto | Style Given / When / Then steps as Gherkin. On by itself for pytest-bdd |
+| `stepsFromTools` | `true` | Playwright and Selenium actions as steps (with pytest-bdd and Behave: nested under the Gherkin step) |
+| `bdd` | auto | Style Given / When / Then steps as Gherkin. On by itself for pytest-bdd and Behave |
 | `widgets` | all on | Hide cards: `{ "timeline": false, "tags": false }` |
 | `editorLinks` | on locally, off in CI | "Open in VS Code" links |
 | `expandFailedSteps` | `true` | When a failed test is opened, the steps that lead to the failure are open. `false`: every step with sub-steps starts collapsed, also on failures. **Expand all / Collapse all** above the steps works either way. Needs npm 0.6.15+, Maven 0.1.29+ or PyPI 0.1.8+ |
@@ -140,16 +150,16 @@ robot --listener reporting_labs.RobotListener:title=Checkout:output=reports/rl:p
 | `announce` | `true` | Print the report path after the run. From 0.1.12, on a developer's machine (never in CI) it also asks for a GitHub star, at most once a week; `REPORTING_LABS_NO_STAR=1` turns only that line off |
 | `open` | `"on-failure"` | Open the report after the run: `"on-failure"`, `"always"`, `"never"`. Never in CI |
 
-## With pytest-bdd
+## With pytest-bdd and Behave
 
-Every option above works the same for pytest-bdd scenarios. A few that matter most there:
+Every option above works the same for pytest-bdd and Behave scenarios. A few that matter most there:
 
 - `stepsFromTools: false` keeps the Given / When / Then steps but drops the Playwright actions under them.
 - `maskKeys` also masks the matching column of a Scenario Outline's **Examples** block; `maskValues` and `maskFromEnv` mask the values in step titles too.
 - `links` turns a tag like `@story:SHOP-12` into a link.
-- `--rl-project` overrides the browser that would otherwise be the project.
+- `--rl-project` overrides the browser that would otherwise be the project (pytest-bdd); with Behave, `ReportingLabs(project=...)`.
 
 ## Related
 
-- [pytest](./pytest.md), [pytest-bdd](./pytest.md#pytest-bdd-gherkin), [Robot Framework](./robot.md)
+- [pytest](./pytest.md), [pytest-bdd](./pytest.md#pytest-bdd-gherkin), [Behave](./behave.md), [Robot Framework](./robot.md)
 - The same options for [Node.js](../../reference/options.md) and [Java](../java/configuration.md)

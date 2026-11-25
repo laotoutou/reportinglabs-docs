@@ -53,7 +53,7 @@ function Hero() {
           <div className={styles.eyebrow}>Open source · MIT · Node.js, Java and Python</div>
           <Heading as="h1" className={styles.title}>One HTML report for your <span>whole test stack</span>.</Heading>
           <p className={styles.tagline}>
-            Playwright, Cypress, WebdriverIO, Selenium, REST Assured, Cucumber, TestNG, JUnit 5, pytest, Robot Framework. Same report from every one of them:
+            Playwright, Cypress, WebdriverIO, Selenium, REST Assured, Cucumber, TestNG, JUnit 5, pytest, Behave, Robot Framework. Same report from every one of them:
             failures ranked and explained, every API call, screenshots, traces and videos, history across runs.
             Secrets masked. Nothing to host.
           </p>
@@ -456,7 +456,7 @@ npx reporting-labs init`}</code></pre>
           </div>
           <div className={styles.lang}>
             <div className={styles.langHead}><img src="/img/logos/python.svg" alt="" /><Heading as="h3">Python</Heading></div>
-            <p>pytest plugin, on once installed, with zero-code Playwright and Selenium, plus a Robot Framework listener. Every requests and httpx call captured.</p>
+            <p>pytest plugin, on once installed, with zero-code Playwright and Selenium, plus a Robot Framework listener and Behave hooks. Every requests and httpx call captured.</p>
             <pre className={styles.code}><code>{`pip install reporting-labs
 pytest`}</code></pre>
             <Link className="button button--primary" to="/get-started/python">Python guide</Link>

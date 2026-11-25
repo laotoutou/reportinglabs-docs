@@ -17,6 +17,7 @@ Every option, defaults inline. Everything is optional. The options are the same 
 | **Java** (JUnit 5, TestNG, Cucumber, Selenium, REST Assured, Playwright) | `src/test/resources/reporting-labs.properties`, `-Dreporting-labs.<option>=…`, or `REPORTING_LABS_<OPTION>` | [Java configuration](../get-started/java/configuration.md) |
 | **Python** (pytest, pytest-bdd) | `reporting-labs.config.json` or `[tool.reporting-labs]` in `pyproject.toml`; `--rl-*` flags and `pytest.ini` keys | [Python configuration](../get-started/python/configuration.md) |
 | **Robot Framework** | `reporting-labs.config.json`, or `--listener reporting_labs.RobotListener:title=…:output=…` | [Python configuration](../get-started/python/configuration.md#robot-framework-listener-options) |
+| **Behave** | `reporting-labs.config.json`, or keyword arguments: `ReportingLabs(title=…, outputFolder=…)` | [Python configuration](../get-started/python/configuration.md#behave-options) |
 
 In every language, `REPORTING_LABS_TITLE`, `REPORTING_LABS_METADATA_<KEY>` and the other [runtime overrides](#runtime-overrides) win over the files, so CI can label a run without editing them.
 

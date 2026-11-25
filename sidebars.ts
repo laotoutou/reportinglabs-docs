@@ -97,6 +97,7 @@ const sidebars: SidebarsConfig = {
         'get-started/python/playwright',
         'get-started/python/selenium',
         'get-started/python/robot',
+        'get-started/python/behave',
       ],
     },
     {
