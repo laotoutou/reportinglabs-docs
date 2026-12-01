@@ -6,6 +6,11 @@ title: Release notes
 
 What changed in recent releases. The report is the same across the three packages: a release of the npm package that changes the report is followed by PyPI and Maven releases with the same template. Every version, with its full notes: [Node.js](https://github.com/naveenautomationlabs/reporting-labs/releases) · [Java](https://github.com/naveenautomationlabs/reporting-labs-java/releases) · [Python](https://github.com/naveenautomationlabs/reporting-labs-python/releases).
 
+## December 2026 · npm 0.6.26 · PyPI 0.1.17 · Maven 0.1.37
+
+- **[Since last run](./features/history-trend.md#since-last-run): every test is compared with the last run it was in.** The line no longer picks one earlier run to compare the whole run with. A test that ran in a debug run is compared with that run, the others with the run before, so the line and the Failed tile ("4 new · 2 known") always agree, whatever mix of full and debug runs is in the history.
+- **The pass rate names the run it compares with:** "Down 15 pts from ci-4286 (16 tests)" instead of "from last run". With no run of a similar size, it shows no change.
+
 ## December 1, 2026 · npm 0.6.25 · PyPI 0.1.16 · Maven 0.1.36
 
 - **[Since last run](./features/history-trend.md#since-last-run) compares with the right run.** It now compares with the latest earlier run that ran at least half of this run's tests. Before, when small debug runs came between two full runs, a full run could be compared with a debug run of a few specs, and show hundreds of "new tests" and new failures counted against tests that did not run last time. A re-run of the failed tests is still compared with the full run before it.
