@@ -25,11 +25,13 @@ Click a number to see those tests, and click a test to open it:
 
 **Copy re-run command** on the right copies one command that runs every failed test again. See [Run again](./run-again.md).
 
-The line compares with the last run of a similar size, like the trend (a full run is not compared with a one-spec debug run). On the first run, with nothing to compare, it shows the number of failed tests and the re-run command. Turn it off with `widgets: { changes: false }`. Needs npm `reporting-labs` 0.6.21+, PyPI `reporting-labs` 0.1.11+ or Maven `dev.reportinglabs` 0.1.32+.
+The line compares with the latest earlier run that ran at least half of this run's tests. A full run is compared with the last full run, even when debug runs of a few specs came after it; a re-run of just the failed tests is compared with the full run before it, so it shows what got fixed and what still fails. Every test a number counts is listed; a long list scrolls inside the card. (Before npm 0.6.25, PyPI 0.1.16 and Maven 0.1.36, a full run could be compared with a small debug run, and the list stopped at 12 tests.)
+
+On the first run, with nothing to compare, it shows the number of failed tests and the re-run command. Turn it off with `widgets: { changes: false }`. Needs npm `reporting-labs` 0.6.21+, PyPI `reporting-labs` 0.1.11+ or Maven `dev.reportinglabs` 0.1.32+.
 
 ### Small debug runs don't skew the trend
 
-Running one spec or a `--grep` while debugging writes to the same history file as the full suite. So that a failing one-test run does not show up as a 0% day, run-level views — the **Trend** chart, the KPI sparklines, "**from last run**" and **Pass rate trend by priority** — leave out *small runs*: runs with fewer than half the median number of tests in the history. The Trend card says how many it left out. A full run is compared with the last full run, and a small run with the last run of a similar size.
+Running one spec or a `--grep` while debugging writes to the same history file as the full suite. So that a failing one-test run does not show up as a 0% day, run-level views — the **Trend** chart, the KPI sparklines, "**from last run**" and **Pass rate trend by priority** — leave out *small runs*: runs with fewer than half the median number of tests in the history. The Trend card says how many it left out. "From last run" compares only with a run of a similar size (between half and twice as many tests): a full run with the last full run, never with a debug run of a few specs or a re-run of the failed tests.
 
 Per-test history is not affected: a debug run still counts for the tests it ran (their dots, flaky streak and new vs known).
 

@@ -6,6 +6,12 @@ title: Release notes
 
 What changed in recent releases. The report is the same across the three packages: a release of the npm package that changes the report is followed by PyPI and Maven releases with the same template. Every version, with its full notes: [Node.js](https://github.com/naveenautomationlabs/reporting-labs/releases) · [Java](https://github.com/naveenautomationlabs/reporting-labs-java/releases) · [Python](https://github.com/naveenautomationlabs/reporting-labs-python/releases).
 
+## December 2026 · npm 0.6.25 · PyPI 0.1.16 · Maven 0.1.36
+
+- **[Since last run](./features/history-trend.md#since-last-run) compares with the right run.** It now compares with the latest earlier run that ran at least half of this run's tests. Before, when small debug runs came between two full runs, a full run could be compared with a debug run of a few specs, and show hundreds of "new tests" and new failures counted against tests that did not run last time. A re-run of the failed tests is still compared with the full run before it.
+- **Every test in the list.** Clicking a number lists every test it counts (before, the list stopped at 12 with "and N more"); a long list scrolls inside its card, and long test titles no longer push it past the card's edge.
+- **"From last run"** on the pass-rate tile compares only with a run of a similar size (between half and twice as many tests), so a full run is not compared with a debug run.
+
 ## November 25, 2026 · PyPI 0.1.15
 
 - **[Behave](./get-started/python/behave.md):** the report for Behave suites, from Behave's own hooks in `features/environment.py`, no pytest needed. One row per scenario at its `.feature` line, Given / When / Then steps with the Playwright and Selenium actions of each step inside them, data tables, doc strings and Examples rows, tags as priority, severity and owner, undefined steps and hook failures explained, and `behave features/x.feature:12` to run a scenario again. On failure: a screenshot of every open page, the Playwright trace, and the video in step with the steps. See [`examples/behave-playwright`](https://github.com/naveenautomationlabs/reporting-labs-python/tree/main/examples/behave-playwright).
