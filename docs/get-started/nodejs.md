@@ -79,6 +79,54 @@ The report is one self-contained HTML file. No server, no login, no expiry. You 
 
 ![Overview tab of the report](/img/screenshots/01-overview-light.png)
 
+## Compare local and remote Chrome in one report
+
+Run the same smoke tests as separate Playwright projects when you want to see whether a failure also occurs in a remotely hosted browser. The project names distinguish the results in **Graphs → Outcomes by project**.
+
+```ts title="playwright.config.ts"
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  reporter: [
+    ['list'],
+    ['reporting-labs', { open: 'never' }],
+  ],
+  projects: [{ name: 'local-chrome' }, { name: 'remote-chrome' }],
+});
+```
+
+For a dedicated Chromium instance with a browser-level CDP endpoint, use a worker fixture. Playwright's built-in `page` fixture still creates a fresh test context in either project.
+
+```ts title="tests/browser-project.ts"
+import { chromium, test as base, expect } from '@playwright/test';
+
+export const test = base.extend({
+  browser: [async ({}, use, workerInfo) => {
+    const remote = workerInfo.project.name === 'remote-chrome';
+    const endpoint = process.env.CHROMIUM_CDP_ENDPOINT;
+    if (remote && !endpoint) throw new Error('Set CHROMIUM_CDP_ENDPOINT for remote-chrome');
+
+    const browser = remote
+      ? await chromium.connectOverCDP(endpoint!, { timeout: 15_000 }).catch(() => {
+          throw new Error('Could not attach to remote Chromium. Check the endpoint and browser status.');
+        })
+      : await chromium.launch({ channel: 'chrome' });
+
+    try {
+      await use(browser);
+    } finally {
+      await browser.close();
+    }
+  }, { scope: 'worker' }],
+});
+
+export { expect };
+```
+
+Import `test` and `expect` from `./browser-project` in the smoke tests. Install Chrome wherever you run the local project. Set `CHROMIUM_CDP_ENDPOINT` as a CI secret before running `npx playwright test` to compare both projects. Run `npx playwright test --project=local-chrome` for the local result alone.
+
+Use a browser reserved for this test job. The fixture attaches over CDP and releases the connection at worker teardown. Browser provisioning and shutdown remain with the operator. A remote Chromium instance can be self-hosted or provided by a service that supplies a browser-level CDP URL, such as the [Cloudbrowser virtual browser](https://cloudbrowser.tv/virtual-browser#virtual-browser-automation). Keep the endpoint out of reporter metadata and test attachments, and check screenshots and traces before sharing a report.
+
 ## Step 4. Tag your tests (optional)
 
 Three tiny helpers add the details the report needs. Import them from `reporting-labs`.
